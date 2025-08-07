@@ -1,0 +1,239 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #1A1A1A;
+  overflow: auto;
+  height: 100vh;
+  user-select: none;
+}
+
+#button-container {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+  align-items: center;
+}
+
+.notch {
+  background-color: #303030;
+  border-radius: 15px;
+  padding: 5px 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: auto;
+}
+
+#view-all-button, #reset-button, #search-input, #search-count, #confirm-button, #move-to-node-button {
+  height: 30px;
+  background-color: #303030;
+  color: #E0E0E0;
+  border: none;
+  border-radius: 15px;
+  padding: 0 15px;
+  font-size: 14px;
+  white-space: nowrap;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#view-all-button:hover, #reset-button:hover, #confirm-button:hover, #move-to-node-button:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+#view-all-button {
+  width: 100px;
+  cursor: pointer;
+}
+
+#reset-button {
+  width: 80px;
+  cursor: pointer;
+}
+
+#search-input {
+  width: 150px;
+  background-color: #2A2A2A;
+  border: 1px solid #1DA1F2;
+}
+
+#search-input:focus {
+  outline: none;
+  border-color: #4DA8FF;
+  box-shadow: 0 2px 8px rgba(77, 168, 255, 0.3);
+}
+
+#search-count {
+  background: none;
+  padding: 0 10px;
+}
+
+#confirm-button, #move-to-node-button {
+  cursor: pointer;
+}
+
+#canvas {
+  width: 100%;
+  height: calc(100vh - 80px);
+  position: absolute;
+  top: 50px;
+  bottom: 30px;
+  background-color: #1A1A1A;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+#canvas::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+#canvas::-webkit-scrollbar-track {
+  background: #2A2A2A;
+}
+
+#canvas::-webkit-scrollbar-thumb {
+  background: #4DA8FF;
+  border-radius: 2px;
+}
+
+#input-container {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+#keyword-input {
+  width: 490px;
+  height: 20px;
+  font-size: 16px;
+  padding: 10px;
+  background-color: #2A2A2A;
+  border: 2px solid #1DA1F2;
+  border-radius: 12px;
+  color: #E0E0E0;
+  box-shadow: 0 2px 8px rgba(29, 161, 242, 0.3);
+}
+
+#keyword-input:focus {
+  outline: none;
+  border-color: #4DA8FF;
+  box-shadow: 0 2px 12px rgba(77, 168, 255, 0.5);
+}
+
+#notification {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #FF4444;
+  border: none;
+  border-radius: 12px;
+  color: #E0E0E0;
+  padding: 5px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(255, 68, 68, 0.3);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  display: none;
+}
+
+#selected-node {
+  color: #FFFFFF;
+  font-weight: bold;
+  position: fixed;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001;
+  text-align: center;
+}
+
+.node {
+  margin: 10px 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.node circle {
+  stroke: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  fill: #ccc;
+  r: 10px;
+}
+
+.node text {
+  font-size: 12px;
+  fill: #E0E0E0;
+  cursor: pointer;
+  transition: fill 0.2s ease;
+  user-select: none;
+}
+
+.node:hover circle {
+  r: 12px;
+  fill: #1DA1F2;
+}
+
+.node:hover text {
+  fill: #1DA1F2;
+}
+
+.link {
+  stroke: #E0E0E0;
+  stroke-opacity: 0.6;
+  stroke-width: 1px;
+  fill: none;
+  filter: drop-shadow(0 0 5px rgba(224, 224, 224, 0.3));
+  transition: stroke-opacity 0.5s ease;
+}
+
+.link:hover {
+  stroke-opacity: 1;
+  stroke: #1DA1F2;
+}
+
+.selected circle {
+  fill: #1DA1F2;
+  stroke: #4DA8FF;
+  stroke-width: 2px;
+}
+
+.selected text {
+  fill: #FFFFFF;
+  font-weight: bold;
+}
+
+.highlighted circle {
+  fill: #00FF00;
+  stroke: #00FF00;
+  stroke-width: 3px;
+}
+
+.highlighted text {
+  fill: #00FF00;
+  font-weight: bold;
+}
+
+.collapsed circle {
+  fill: rgb(180, 120, 80);
+}
+
+.collapsed text {
+  fill: rgb(180, 120, 80);
+}
+
+.collapsed.contains-highlighted circle {
+  stroke: #00FF00;
+  stroke-width: 3px;
+}

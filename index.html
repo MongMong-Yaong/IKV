@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idea Keyword Visualizer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <div id="button-container">
+    <div class="notch">
+      <button id="view-all-button">전체 보기</button>
+      <button id="reset-button">초기화</button>
+      <input type="text" id="search-input" placeholder="키워드 검색">
+    </div>
+  </div>
+  <div id="canvas"></div>
+  <div id="input-container">
+    <input type="text" id="keyword-input" placeholder="키워드를 입력하세요">
+  </div>
+  <div id="notification"></div>
+  <div id="selected-node"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
+<!-- //노드 선택 후, 빈 캔버스 영역을 누르면 선택이 해제되도록 해 줘.
+//우측 상단에 현재 생성된 전체 노드 수를 알려줘. 그리고 특정 노드를 선택하면 선택된 노드와 연결된 아래 모든 계층에 몇 개의 노드가 있는지 알려줘.
+//지금 화면 배율에서 마우스 스크롤 하면 지금배율보다 30%정도 더 멀리 보게 해줘. 작게 보이게 해 달라는 뜻이야. 줌아웃만 구현. 현재 배율이 100%라고 가정했을 때, 스크롤 내리면 70%로 보여졌다가 다시 올리면 100%. 100% 이상은 확대되지 않음.
+//재 시작시 노드 순서가 꼬이는 문제 발생. 폴더 tree 구조와 같이 노드>노드>노드... 이렇게 이어지게 해 줘. 순서가 섞여선 안됌.
+//왼쪽 상단에 즐겨찾기 버튼과 숨겨진 영역을 만들어줘. 즐겨찾기 버튼을 누르면 왼쪽에서 우측으로 240px 만큼의 영역이 z-index 최상위로서 표시되며, 배경색은 black에 opacity 50%를 가짐. 그 영역 안에는 즐겨찾기 목록 타이틀과, 아래 리스트로 즐겨찾기 한 노드가 표시됌. 즐겨찾기에 있는 노드 선택 후 delete 누르면 즐겨찾기에서만 제거됨. 즐겨찾기에 있는 노드 클릭하면 해당 노드로 이동함. 노드가 수납되어져 있으면 표시.
+//노드 우클릭시 해당 노드에서 드랍다운 메뉴 표시. 수정,즐겨찾기,색상변경,초기화 순으로 메뉴 표시되며, 수정을 누르면 노드의 내용 수정. 즐겨찾기 누르면 해당노드 즐겨찾기에 등록. 즐겨찾기 된 노드 우클릭시 즐겨찾기 해제로 표시. 색상변화 클릭하면 노드에 색상 입힐 수 있게. 색상별로 관리할 수 있도록 변경. -->
+
+
+
